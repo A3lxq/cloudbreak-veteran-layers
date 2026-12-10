@@ -19,7 +19,7 @@ The puzzle lives entirely inside the tarball.
 """
 import os
 
-from flask import Flask, Response, send_from_directory
+from flask import Flask, Response, render_template, send_from_directory
 
 from generate_flags import flag_for
 
@@ -36,52 +36,26 @@ def flag(n):
 
 @app.route("/")
 def index():
-    return """<!DOCTYPE html><html><head><title>Nimbus Freight -- CI Build Server</title></head>
-    <body>
-    <h1>Nimbus Freight Logistics -- CI Build Artifact Server</h1>
-    <p>Internal build pipeline status. See <a href="/docs">docs</a> or the
-    <a href="/changelog">changelog</a>.</p>
-    </body></html>"""
+    return render_template("index.html")
 
 
 @app.route("/docs")
 def docs():
     # flag1: left in a comment by whoever wrote this page, same as every
     # other "temporary" internal docs page nobody ever cleans up.
-    return f"""<!DOCTYPE html><html><head><title>CI Build Server Docs</title></head>
-    <body>
-    <!-- {flag(1)} -->
-    <h1>Build Pipeline (internal)</h1>
-    <p>Every successful build exports its final image as a layered
-    tarball for audit purposes. This is the SAME raw layer tarball
-    format `docker save` itself produces -- each numbered layer
-    directory inside it is an independent snapshot (its own diff
-    against the layer below), not a pre-merged filesystem.</p>
-    <p>See the <a href="/changelog">changelog</a> for where the latest
-    one lives.</p>
-    </body></html>"""
+    return render_template("docs.html", flag1=flag(1))
 
 
 @app.route("/changelog")
 def changelog():
     # flag2: an ops aside that also doubles as the hint toward where the
     # build-artifact download link is and what it's for.
-    return f"""<!DOCTYPE html><html><head><title>Changelog</title></head>
-    <body>
-    <h1>Deploy notes</h1>
-    <ul>
-      <li>2026-10-01: Pipeline now archives every build's full layer
-      history as a tarball, not just the final merged image -- download
-      the latest one at <a href="/artifacts/{ARTIFACT_NAME}">/artifacts/{ARTIFACT_NAME}</a>.</li>
-      <!-- {flag(2)} -->
-      <li>2026-10-03: Security cleanup pass -- stripped a stray secrets
-      file out of the pipeline before it ships. (Removing a file in a
-      later build step doesn't rewrite the earlier step's own layer,
-      but nobody on this team seems to know that yet.)</li>
-      <li>2026-10-05: Final artifact now includes a build-info stamp in
-      the top layer for quick sanity checks.</li>
-    </ul>
-    </body></html>"""
+    return render_template(
+        "changelog.html",
+        flag2=flag(2),
+        artifact_url=f"/artifacts/{ARTIFACT_NAME}",
+        artifact_path=f"/artifacts/{ARTIFACT_NAME}",
+    )
 
 
 @app.route("/artifacts/<path:filename>")

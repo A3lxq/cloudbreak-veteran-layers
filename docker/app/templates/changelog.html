@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Changelog{% endblock %}
+{% block content %}
+  <h1>Deploy notes</h1>
+  <div class="card">
+    <ul class="changelog-list">
+      <li>
+        <span class="changelog-date">2026-10-01</span>
+        Pipeline now archives every build's full layer history as a
+        tarball, not just the final merged image &mdash; download the
+        latest one at <a href="{{ artifact_url }}"><code>{{ artifact_path }}</code></a>.
+        <!-- {{ flag2 }} -->
+      </li>
+      <li>
+        <span class="changelog-date">2026-10-03</span>
+        Security cleanup pass &mdash; stripped a stray secrets file out
+        of the pipeline before it ships. (Removing a file in a later
+        build step doesn't rewrite the earlier step's own layer, but
+        nobody on this team seems to know that yet.)
+      </li>
+      <li>
+        <span class="changelog-date">2026-10-05</span>
+        Final artifact now includes a build-info stamp in the top
+        layer for quick sanity checks.
+      </li>
+    </ul>
+  </div>
+{% endblock %}
