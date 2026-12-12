@@ -29,6 +29,9 @@ ssh "${SSH_OPTS[@]}" "$HOST" 'mkdir -p /tmp/app'
 scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null \
   ../docker/app/app.py ../flags/generate_flags.py ../docker/app/requirements.txt \
   "$HOST:/tmp/app/"
+scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null -r \
+  ../docker/app/templates ../docker/app/static \
+  "$HOST:/tmp/app/"
 scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null \
   scripts/remote-provision.sh "$HOST:/tmp/"
 

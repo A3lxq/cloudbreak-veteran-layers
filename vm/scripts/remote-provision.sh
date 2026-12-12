@@ -23,6 +23,7 @@ sudo /opt/venv/bin/pip install -q --no-cache-dir -r /tmp/app/requirements.txt
 echo "== Deploying the app source =="
 sudo mkdir -p /opt/app
 sudo cp /tmp/app/app.py /tmp/app/generate_flags.py /opt/app/
+sudo cp -r /tmp/app/templates /tmp/app/static /opt/app/
 
 flag() { /opt/venv/bin/python3 /opt/app/generate_flags.py "$1"; }
 
