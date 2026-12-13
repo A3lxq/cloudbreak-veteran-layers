@@ -17,6 +17,10 @@ layer never scrubs the earlier layer's own copy. SSH foothold via the
 recovered credential, then a sudo/GTFOBins (`awk`) privilege
 escalation to root. 10 real flags, no decoys.
 
+> "Nobody built this to be attacked. It just never occurred to anyone
+> that old layers are old evidence." — Dana Okafor's note on Ticket 7;
+> see [`STORY.md`](STORY.md) for the full case file.
+
 ## Running it
 
 This box is built and provisioned per-team by
@@ -33,3 +37,7 @@ docker build -t ctf-boxes/cloudbreak-veteran-layers:latest .
 docker run -d -e CTF_SECRET=<any-string> -p 5000:5000 -p 22:22 \
     ctf-boxes/cloudbreak-veteran-layers:latest
 ```
+
+## More
+
+- [`STORY.md`](STORY.md) — the in-universe case file
