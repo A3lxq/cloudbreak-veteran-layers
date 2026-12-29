@@ -14,6 +14,7 @@
 set -euo pipefail
 
 : "${RELEASE_SECRET:?RELEASE_SECRET must be passed in (never hardcode it here -- this script is public)}"
+FLAG_PREFIX="${FLAG_PREFIX:-HLC}"
 export CTF_SECRET="$RELEASE_SECRET"
 
 echo "== Python venv + the app's real pip dependency (Flask) =="
